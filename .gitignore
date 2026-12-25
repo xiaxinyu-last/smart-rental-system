@@ -1,0 +1,30 @@
+# Dependencies / build output
+frontend/node_modules/
+frontend/dist/
+backend/target/
+
+# Logs
+*.log
+
+# IDE / OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Local secrets (never commit)
+.env
+.env.*
+backend/src/main/resources/application.yml
+
+# Local runtime data
+.memsearch/
+backup/
+
+# Office lock / temp files
+~$*
+*.tmp
+
+# 毕业设计相关材料（仅本地留存，不上传）
+基于Springboot和vue的智慧租车开题报告.doc
+智能学院毕业设计作品合格评价标准2026.pdf

@@ -1,0 +1,60 @@
+server:
+  port: 8081
+
+spring:
+  application:
+    name: rental-backend
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://localhost:3306/rental_system?useUnicode=true&characterEncoding=utf8&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=Asia/Shanghai
+    username: rental_app
+    password: "your_mysql_password"
+  data:
+    redis:
+      host: localhost
+      port: 6379
+      database: 0
+      timeout: 2s
+  jackson:
+    time-zone: Asia/Shanghai
+    date-format: yyyy-MM-dd HH:mm:ss
+
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: true
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+  global-config:
+    db-config:
+      id-type: auto
+      logic-delete-field: deleted
+      logic-delete-value: 1
+      logic-not-delete-value: 0
+  mapper-locations: classpath*:/mapper/**/*.xml
+
+# JWT 配置
+jwt:
+  secret: "change-me-to-your-own-long-random-jwt-secret"
+  expire-hours: 24
+  header: Authorization
+  prefix: "Bearer "
+
+# AI 配置（接入 DeepSeek 大模型）
+# 填入你自己的 API Key；key 为空时自动降级为本地规则/RAG 应答
+ai:
+  enabled: true
+  base-url: "https://api.deepseek.com"
+  api-key: "your_deepseek_api_key"
+  model: "deepseek-chat"
+
+# 数据库备份目录（mysqldump 输出 .sql）
+rental:
+  backup-dir: "./backup"
+  mysqldump-path: "mysqldump"
+  mysql-host: "127.0.0.1"
+  mysql-port: 3306
+  mysql-database: "rental_system"
+  hot-car-cache-ttl-seconds: 300
+
+logging:
+  level:
+    com.cie.rental: info

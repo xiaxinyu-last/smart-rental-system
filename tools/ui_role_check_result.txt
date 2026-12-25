@@ -1,0 +1,21 @@
+PASS | [user] 登录接口返回 token
+PASS | [user] 侧边栏菜单按角色显示
+PASS | [user] 首页显示角色提示
+PASS | [user] 合同页面标题为「我的合同」
+PASS | [user] 访问 /admin/users 被守卫重定向
+PASS | [user] 访问 /admin/cars 被守卫重定向
+PASS | [user] 访问 /admin/orders 被守卫重定向
+PASS | [user] 访问 /admin/kb 被守卫重定向
+PASS | [user] 访问 /admin/backup 被守卫重定向
+PASS | [service] 登录接口返回 token
+PASS | [service] 侧边栏菜单按角色显示
+PASS | [service] 首页显示角色提示
+PASS | [service] 合同页面标题为「合同管理」
+PASS | [service] 访问 /admin/users 被守卫重定向
+PASS | [service] 访问 /admin/cars 被守卫重定向
+PASS | [service] 访问 /admin/backup 被守卫重定向
+PASS | [admin] 登录接口返回 token
+PASS | [admin] 侧边栏菜单按角色显示
+PASS | [admin] 首页显示角色提示
+PASS | [admin] 合同页面标题为「合同管理」
+==== UI RESULT pass=20 fail=0
